@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .product-box {
+      max-width: 800px;
+      margin: 40px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-box img {
+      max-width: 100%;
+      width: 300px;
+      border-radius: 12px;
+    }
+    .product-box .info {
+      max-width: 400px;
+    }
+    .product-box .info h2 {
+      margin-bottom: 10px;
+    }
+    .product-box .info p {
+      margin-bottom: 8px;
+    }
+    .product-box .info .price {
+      font-weight: bold;
+      color: #c0a060;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Shaikh<span>Oud</span></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="product-detail" class="product-box"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Shaikh Oud. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get("id"));
+    const product = products.find(p => p.id === productId);
+    const container = document.getElementById("product-detail");
+
+    if (product) {
+      container.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <div class="info">
+          <h2>${product.name}</h2>
+          <p>${product.desc}</p>
+          <p class="price">$${product.price}</p>
+        </div>
+      `;
+    } else {
+      container.innerHTML = "<p style='text-align:center;'>Product not found.</p>";
+    }
+  </script>
+</body>
+</html>

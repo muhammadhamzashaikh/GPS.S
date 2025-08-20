@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Shopping Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="active">Cart</a>
+    </nav>
+  </header>
+
+  <div class="cart-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Perfume</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <!-- JS will populate this -->
+      </tbody>
+    </table>
+    <h2>Total: <span id="cart-total">Rs. 0</span></h2>
+    <a href="checkout.html">
+      <button style="margin-top: 20px;">Proceed to Checkout</button>
+    </a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 GPS Perfume Store</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    loadCart();
+  </script>
+</body>
+</html>
